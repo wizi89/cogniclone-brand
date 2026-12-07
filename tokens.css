@@ -1,0 +1,109 @@
+/*
+ * CogniClone brand tokens for Tailwind CSS 4.
+ *
+ * Use:   @import "tailwindcss";
+ *        @import "@cogniclone/brand/tokens.css";
+ *
+ * Light is the default. Put data-theme="dark" on <html> (the recorder) to
+ * switch every role colour at once; class names stay the same in both modes.
+ * Source of the values: sop-sorcery DESIGN.md (light) and the sop-recorder
+ * palette (dark). Rules on how to use them: README.md.
+ */
+@import "./fonts.css";
+
+/* Role colours, light. */
+:root,
+[data-theme="light"] {
+  --cc-ground: #f4f4f5; /* frame ground behind panes, navigation */
+  --cc-pane: #ffffff; /* reading surface, dialogs, popovers */
+  --cc-inset: #fafafa; /* panels sunk into a pane */
+  --cc-hover: #eeeef0; /* hover on anything that sits on the ground */
+  --cc-ink: #18181b; /* headings, primary text */
+  --cc-ink-secondary: #3f3f46; /* reading text below the main line */
+  --cc-ink-muted: #71717b; /* labels, hints, captions (on pane only) */
+  --cc-accent-ink: #13757e; /* teal that carries text or fills under text */
+  --cc-accent-ink-hover: #0f5f66;
+  --cc-on-accent: #ffffff; /* text on an accent-ink fill */
+  --cc-accent-soft: #eaf7f8; /* quiet teal ground */
+  --cc-accent-soft-hover: #d2eff1;
+  --cc-danger: #b91c1c;
+  --cc-danger-hover: #991b1b;
+  --cc-warning-soft: #fffbeb;
+  --cc-warning-ink: #92400e;
+  --cc-shadow-pane: 0 1px 3px rgb(24 24 27 / 0.06), 0 1px 2px rgb(24 24 27 / 0.04);
+  --cc-shadow-float: 0 12px 32px -8px rgb(24 24 27 / 0.18), 0 4px 12px -4px rgb(24 24 27 / 0.08);
+  color-scheme: light;
+}
+
+/* Role colours, dark. Every text colour here holds 4.5:1 on --cc-pane. */
+[data-theme="dark"] {
+  --cc-ground: #14181c;
+  --cc-pane: #1e2328;
+  --cc-inset: #192025;
+  --cc-hover: #272d33;
+  --cc-ink: #f0f4f7;
+  --cc-ink-secondary: #c5cdd2;
+  --cc-ink-muted: #8b969f;
+  --cc-accent-ink: #2cb5c0; /* on dark the brand teal itself carries text */
+  --cc-accent-ink-hover: #4cc8d2;
+  --cc-on-accent: #0b1013;
+  --cc-accent-soft: rgb(44 181 192 / 0.14);
+  --cc-accent-soft-hover: rgb(44 181 192 / 0.22);
+  --cc-danger: #f87171;
+  --cc-danger-hover: #fca5a5;
+  --cc-warning-soft: rgb(251 191 36 / 0.12);
+  --cc-warning-ink: #fbbf24;
+  --cc-shadow-pane: 0 1px 2px rgb(0 0 0 / 0.3);
+  --cc-shadow-float: 0 12px 32px -8px rgb(0 0 0 / 0.55), 0 4px 12px -4px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+/* Tailwind utilities that follow the mode: bg-pane, text-ink, bg-accent-ink … */
+@theme inline {
+  --color-ground: var(--cc-ground);
+  --color-pane: var(--cc-pane);
+  --color-inset: var(--cc-inset);
+  --color-hover: var(--cc-hover);
+  --color-ink: var(--cc-ink);
+  --color-ink-secondary: var(--cc-ink-secondary);
+  --color-ink-muted: var(--cc-ink-muted);
+  --color-accent-ink: var(--cc-accent-ink);
+  --color-accent-ink-hover: var(--cc-accent-ink-hover);
+  --color-on-accent: var(--cc-on-accent);
+  --color-accent-soft: var(--cc-accent-soft);
+  --color-accent-soft-hover: var(--cc-accent-soft-hover);
+  --color-danger: var(--cc-danger);
+  --color-danger-hover: var(--cc-danger-hover);
+  --color-warning-soft: var(--cc-warning-soft);
+  --color-warning-ink: var(--cc-warning-ink);
+  --shadow-pane: var(--cc-shadow-pane);
+  --shadow-float: var(--cc-shadow-float);
+}
+
+/* Fixed in both modes. */
+@theme {
+  /* Brand Teal: marks only (focus ring, dots, grips), never text on white. */
+  --color-accent: #2cb5c0;
+  --color-zinc-150: #eeeef0;
+
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  /* Orbitron: the wordmark and large display headings only. */
+  --font-display: "Orbitron", "Manrope", ui-sans-serif, sans-serif;
+
+  /* The five app sizes: 12, 14, 16, 20, 28 (Tailwind's text-xs/sm/base cover 12–16). */
+  --text-headline: 20px;
+  --text-headline--line-height: 1.3;
+  --text-headline--letter-spacing: -0.01em;
+  --text-title: 28px;
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.02em;
+
+  --radius-chip: 6px;
+  --radius-row: 8px;
+  --radius-control: 10px;
+  --radius-pane: 12px;
+  --radius-composer: 14px;
+  --radius-wash: 16px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

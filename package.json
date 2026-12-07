@@ -1,0 +1,19 @@
+{
+  "name": "@cogniclone/brand",
+  "version": "0.1.0",
+  "description": "CogniClone brand: Tailwind 4 tokens, self-hosted fonts and logo, shared by the website, the web app and the recorder.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./fonts.css": "./fonts.css",
+    "./logo.svg": "./logo.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "tokens.css",
+    "fonts.css",
+    "fonts/",
+    "logo.svg"
+  ]
+}

@@ -1,0 +1,47 @@
+# CogniClone brand
+
+One source for the look of every CogniClone surface: the website (Astro), the web app (sop-sorcery, Next) and the recorder (sop-recorder, Tauri). All three use Tailwind CSS 4, so the brand is one CSS file of tokens plus self-hosted fonts and the logo.
+
+## Use
+
+```bash
+npm install github:wizi89/cogniclone-brand#v0.1.0
+```
+
+```css
+@import "tailwindcss";
+@import "@cogniclone/brand/tokens.css";
+```
+
+Light is the default. The recorder sets `data-theme="dark"` on `<html>`; every role colour switches, class names stay the same.
+
+## Tokens
+
+| Utility | Role |
+|---|---|
+| `bg-ground` | the ground behind panes and under navigation |
+| `bg-pane` | reading surface, dialogs, popovers |
+| `bg-inset` | panels sunk into a pane |
+| `bg-hover` | hover on anything on the ground |
+| `text-ink`, `text-ink-secondary`, `text-ink-muted` | primary, secondary and muted text |
+| `bg-accent-ink`, `text-accent-ink` (+ `-hover`), `text-on-accent` | teal that carries words or fills under them |
+| `bg-accent-soft` (+ `-hover`) | the quiet teal ground |
+| `accent` | Brand Teal `#2cb5c0`: marks only (focus ring, dots, grips) |
+| `danger`, `warning-soft`, `warning-ink` | status |
+| `shadow-pane`, `shadow-float` | the only two shadows |
+| `rounded-chip/row/control/pane/composer/wash` | 6, 8, 10, 12, 14, 16 px |
+| `text-headline`, `text-title` | 20 and 28 px (with Tailwind's 12, 14, 16 the five app sizes) |
+| `font-sans`, `font-display` | Manrope; Orbitron for the wordmark and large display headings only |
+
+## Rules
+
+- **Two teals.** Brand Teal draws marks and never sits under text on white (it fails contrast). Ink Teal carries every word and every filled button.
+- **Teal means act, here or passed.** Nothing decorative is teal.
+- **Tone, not lines.** Surfaces separate by tone and space, not 1px borders.
+- **One face.** Manrope everywhere; Orbitron only for the wordmark and display headings.
+
+The full app design system stays in sop-sorcery `DESIGN.md`; this repo holds only what the surfaces share.
+
+## Change it
+
+Edit the token, bump `version` in `package.json`, tag `v<version>`, push. Each surface takes the new tag in its own PR, so no surface changes look by surprise.
