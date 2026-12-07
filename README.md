@@ -5,7 +5,7 @@ One source for the look of every CogniClone surface: the website (Astro), the we
 ## Use
 
 ```bash
-npm install github:wizi89/cogniclone-brand#v0.1.0
+npm install github:wizi89/cogniclone-brand#v0.2.0
 ```
 
 ```css
@@ -13,7 +13,19 @@ npm install github:wizi89/cogniclone-brand#v0.1.0
 @import "@cogniclone/brand/tokens.css";
 ```
 
-Light is the default. The recorder sets `data-theme="dark"` on `<html>`; every role colour switches, class names stay the same.
+Light is the default. `data-theme="dark"` on `<html>` switches every role colour; class names stay the same.
+
+## Light and dark
+
+Every surface offers the same switch: it follows the system until the user picks light or dark, and remembers the pick (`localStorage` key `cc-theme`).
+
+```js
+import { themeInitScript, initTheme, toggleTheme, setThemePreference, getThemePreference } from "@cogniclone/brand/theme.js";
+```
+
+- Put `themeInitScript` in an inline `<script>` in `<head>` so the page never flashes the wrong mode; call `initTheme()` once the bundle loads, so "system" follows OS changes.
+- A one-button toggle (sun/moon icon, `aria-label` "Hell/Dunkel umschalten") calls `toggleTheme()`.
+- A settings picker offers "System", "Hell", "Dunkel" and calls `setThemePreference("system" | "light" | "dark")`.
 
 ## Tokens
 
