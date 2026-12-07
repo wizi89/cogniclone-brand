@@ -11,6 +11,11 @@
  */
 @import "./fonts.css";
 
+/* dark: follows data-theme on <html> (theme.js), not the OS query. Colours
+   switch by themselves through the role utilities; use dark: only for
+   non-colour tweaks such as icons or image treatment. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Role colours, light. */
 :root,
 [data-theme="light"] {

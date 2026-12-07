@@ -5,7 +5,7 @@ One source for the look of every CogniClone surface: the website (Astro), the we
 ## Use
 
 ```bash
-npm install github:wizi89/cogniclone-brand#v0.2.0
+npm install github:wizi89/cogniclone-brand#v0.3.0
 ```
 
 ```css
@@ -25,6 +25,7 @@ import { themeInitScript, initTheme, toggleTheme, setThemePreference, getThemePr
 
 - Put `themeInitScript` in an inline `<script>` in `<head>` so the page never flashes the wrong mode; call `initTheme()` once the bundle loads, so "system" follows OS changes.
 - A one-button toggle (sun/moon icon, `aria-label` "Hell/Dunkel umschalten") calls `toggleTheme()`.
+- `dark:` in Tailwind follows `data-theme` (the variant ships in `tokens.css`); use it only for non-colour tweaks, colours switch by themselves.
 - A settings picker offers "System", "Hell", "Dunkel" and calls `setThemePreference("system" | "light" | "dark")`.
 
 ## Tokens
